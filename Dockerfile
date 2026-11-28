@@ -15,7 +15,7 @@ COPY beta-censoring/src/BetaCensor.Web.Status/ClientApp/ ./
 # vite outputs to ../wwwroot/dist
 RUN npm run build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY censor-core/ censor-core/
 COPY beta-censoring/ beta-censoring/
@@ -24,7 +24,7 @@ COPY --from=status-ui /src/wwwroot/dist beta-censoring/src/BetaCensor.Web.Status
 ARG VERSION=v0.0.0-dev
 RUN dotnet publish beta-censoring/src/BetaCensor.Server/BetaCensor.Server.csproj -c Release -p:Version=${VERSION#v} -o /app
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 LABEL org.opencontainers.image.source="https://github.com/palecobalt/beta-censoring-ng" \
       org.opencontainers.image.description="Beta Censoring server (NudeNet v3): image censoring backend for Beta Protection" \
       org.opencontainers.image.licenses="GPL-3.0-or-later AND AGPL-3.0-only"
