@@ -22,9 +22,13 @@ updates:
       # FusionCache 2 logs every cache operation with its key, and the key is the whole image: needs hashed keys first
       - dependency-name: ZiggyCreatures.FusionCache
         update-types: ["version-update:semver-major"]
-      # ImageSharp 4 comes with ImageSharp.Drawing 3, which replaces the drawing API: a port, not an update
-      - dependency-name: "SixLabors.ImageSharp*"
-        update-types: ["version-update:semver-major"]
+      # ImageSharp 3.2 / ImageSharp.Drawing 2.2 and later stop Release builds without a Six Labors licence key (a build
+      # check added in October 2026); ImageSharp 4 also comes with ImageSharp.Drawing 3, which replaces the drawing
+      # API. Until that is settled, request images are decoded only in the formats CensorCore.ImageFormats allows.
+      - dependency-name: SixLabors.ImageSharp
+        versions: [">=3.2.0"]
+      - dependency-name: SixLabors.ImageSharp.Drawing
+        versions: [">=2.2.0"]
   - package-ecosystem: npm
     directory: /beta-censoring/src/BetaCensor.Web.Status/ClientApp
     schedule:
